@@ -7,6 +7,20 @@ from . import auth_bp
 from .forms import LoginForm, RegistrationForm
 
 
+def is_safe_next(target):
+    """Разрешаем только внутренние относительные пути вида /something."""
+    if not target:
+        return False
+    parts = urlsplit(target)
+    return (
+        not parts.scheme
+        and not parts.netloc
+        and target.startswith("/")
+        and not target.startswith("//")
+        and "\\" not in target
+    )
+
+
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
     if current_user.is_authenticated:
@@ -43,7 +57,7 @@ def login():
         flash(f"Добро пожаловать, {user.username}!", "success")
 
         next_page = request.args.get("next")
-        if not next_page or urlsplit(next_page).netloc != "":
+        if not is_safe_next(next_page):
             next_page = url_for("main.index")
         return redirect(next_page)
 
