@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+{% from '_macros.html' import render_field %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+<form method="post" class="card form">
+  {{ form.hidden_tag() }}
+  {{ render_field(form.email) }}
+  {{ render_field(form.password) }}
+  <div class="form-group checkbox">
+    {{ form.remember() }} {{ form.remember.label }}
+  </div>
+  {{ form.submit(class="btn") }}
+</form>
+<p>Нет аккаунта? <a href="{{ url_for('auth.register') }}">Зарегистрируйтесь</a></p>
+{% endblock %}
